@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-bg-primary: #0b1020;
+  --color-bg-secondary: #111a30;
+  --color-bg-card: #17223b;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-blue: #38bdf8;
+  --color-accent-gold: #f5c451;
+  --color-text-secondary: #a7b0c0;
+  --color-border-subtle: #28344d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b1020;
+    color: #ffffff;
+    overflow-x: clip;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #0b1020;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth 4-edge radial fade mask so cropped character edges blend seamlessly */
+.hero-art-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 90% at 50% 48%,
+    rgba(0, 0, 0, 1) 60%,
+    rgba(0, 0, 0, 0) 99%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 90% at 50% 48%,
+    rgba(0, 0, 0, 1) 60%,
+    rgba(0, 0, 0, 0) 99%
+  );
+}
+
+/* Subtle architectural gaming grid for Hero backdrop */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 55% 45%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 0) 85%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 55% 45%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 0) 85%
+  );
+}
+
+.promo-art-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1020;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #28344d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
